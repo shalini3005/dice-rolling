@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        body{
+            
+            background-color: rgb(7, 146, 100);
+    min-height: 100vh;
+    margin: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+        }
+        
+            .container {
+    max-width: 400px;
+    width: 90%;
+
+    text-align: center;
+
+    box-shadow: 6px 6px 7px rgb(8, 59, 42);
+    border-radius: 5px;
+
+    background-color: azure;
+    padding: 50px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+        
+        h1{
+            text-shadow: 0px 2px 3px rgb(8, 59, 42);
+            font-size: 3rem;
+            color: rgb(7, 146, 100);
+        }
+        label{
+            font-size: 1.5rem;
+        }
+        #input{
+            margin-top: 20px;
+            font-size: 1rem;
+            padding: 10px;
+            background-color: rgb(185, 251, 229);
+            border: 2px solid rgb(32, 74, 61);
+            border-radius: 5px;
+            color: rgb(55, 47, 47);
+            box-shadow: 4px 4px 6px rgb(8, 59, 42);
+        }
+        #input:hover{
+            border: 2px solid rgb(32, 74, 61);
+            color: rgb(55, 47, 47);
+        }
+        #roll{
+            margin: 20px;
+            font-size: 1.2rem;
+            padding: 5px 15px;
+            background-color: rgb(185, 251, 229);
+            border: 2px solid rgb(32, 74, 61);
+            border-radius: 5px;
+            color: rgb(81, 80, 80);
+            box-shadow: 4px 4px 6px rgb(8, 59, 42);
+        }
+        #roll:hover{
+            border: 2px solid rgb(32, 74, 61);
+            color: rgb(23, 81, 49);
+            font-weight: bold;
+        }
+        #image {
+    margin: 10px;
+    padding: 10px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#image img {
+    width: 80px;
+    height: 80px;
+
+    border-radius: 12px;
+
+    box-shadow: 3px 3px 8px rgba(0, 0, 0, 0.3);
+
+    transition: 0.3s;
+}
+
+#image img:hover {
+    transform: scale(1.1);
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>DICE ROLLER</h1>
+        <label for="">How many dice you need to roll?</label><br>
+        <input type="number" id="input" placeholder="Enter 1-6"><br>
+        <button id="roll" onclick="roll()">Roll</button><br>
+        <div id="value"></div>
+        <div id="image"></div>
+    </div>
+    <script>
+        function roll(){
+        let value = Number(document.getElementById("input").value);
+        if (value === 0 || value<0 || value > 6){
+            window.alert("Enter number 1-6");
+            return;
+        }
+        let dice = [];
+        for(let i=1;i<=value;i++){
+            let dd = Math.floor(Math.random()*6)+1;
+            dice.push(Number(dd));
+        }
+        op = `Dice: ${dice}`;
+        document.getElementById("value").textContent = op;
+        let opp = "";
+
+        for (let i = 0; i < dice.length; i++) {
+
+            opp += `<img src="./img/dice${dice[i]}.png" width="100">`;
+
+        }
+        document.getElementById("image").innerHTML = opp;
+        }
+    </script>
+</body>
+</html>
